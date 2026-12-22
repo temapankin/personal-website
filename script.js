@@ -30,9 +30,10 @@ document.addEventListener('DOMContentLoaded', function() {
     darkQuery.addEventListener('change', updateToggle);
     updateToggle();
 
-    const headNav = document.querySelector('.head-nav');
-    if (headNav) {
-        headNav.appendChild(themeToggle);
+    // In the header, not the nav: on narrow screens the nav wraps to its own row while the toggle stays beside the title
+    const head = document.querySelector('.head');
+    if (head) {
+        head.appendChild(themeToggle);
     }
 
 
