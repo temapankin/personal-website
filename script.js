@@ -35,35 +35,14 @@ document.addEventListener('DOMContentLoaded', function() {
         headNav.appendChild(themeToggle);
     }
 
-    // Back to top button
-    const backToTopBtn = document.createElement('button');
-    backToTopBtn.innerHTML = '↑';
-    backToTopBtn.className = 'back-to-top';
-    backToTopBtn.setAttribute('aria-label', 'Back to top');
-    document.body.appendChild(backToTopBtn);
-
-    let ticking = false;
-    window.addEventListener('scroll', function() {
-        if (!ticking) {
-            requestAnimationFrame(function() {
-                backToTopBtn.classList.toggle('visible', window.pageYOffset > 300);
-                ticking = false;
-            });
-            ticking = true;
-        }
-    }, { passive: true });
-
-    backToTopBtn.addEventListener('click', function() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
 
     // Obfuscated email — base64-encoded so the address isn't readable in source,
     // then assembled at runtime so HTML-only scrapers never see it either.
-    const emailAddress = atob('YXJ0ZW0ucGFua2luQHJ1dGdlcnMuZWR1');   // artem.pankin@rutgers.edu
+    const emailAddress = atob('YXJ0ZW0ucGFua2luQHJ1dGdlcnMuZWR1');
     const [emailUser, emailDomain] = emailAddress.split('@');
-    document.querySelectorAll('.js-email').forEach(function(link) {
-        link.href = 'mailto:' + emailAddress;
-        const text = link.querySelector('.js-email-text');
+    // Shown as plain text with a copy button, no mailto: link, so crawlers that follow links never get the address.
+    document.querySelectorAll('.js-email').forEach(function(el) {
+        const text = el.querySelector('.js-email-text');
         if (text) text.textContent = emailUser + '[at]' + emailDomain;
     });
 

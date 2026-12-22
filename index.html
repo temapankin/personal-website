@@ -66,74 +66,38 @@
         <header class="head">
             <h1 class="site-title">artem pankin</h1>
             <nav class="head-nav" aria-label="Primary">
+                <a class="head-link" href="index.html" aria-current="page">about</a>
                 <a class="head-link" href="publications.html">publications</a>
                 <a class="head-link" href="projects.html">projects</a>
             </nav>
         </header>
 
-        <!-- Mobile header -->
-        <div class="mobile-header">
-            <picture>
-                <source srcset="my_photo.webp" type="image/webp">
-                <img src="my_photo.JPG" alt="Portrait of Artem Pankin" class="mobile-photo" decoding="async" width="80" height="80">
-            </picture>
-            <div class="mobile-header-info">
-                <span class="mobile-name">Artem Pankin</span>
-                <span class="mobile-bio">MCRP student at Rutgers</span>
-
-                <!-- New compact icons -->
-                <div class="mobile-contact-icons">
-                    <a href="#" class="contact-link js-email" aria-label="Email"><svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-envelope"/></svg></a>
-                    <a href="https://www.linkedin.com/in/artem-pankin/" class="contact-link" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-linkedin"/></svg></a>
-                    <a href="https://github.com/temapankin" class="contact-link" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-github"/></svg></a>
-                    <a href="CV.pdf" class="contact-link" target="_blank" rel="noopener" aria-label="CV (PDF)"><svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-file"/></svg></a>
-                    <a href="https://scholar.google.com/citations?user=94QKvJwAAAAJ&amp;hl=en" class="contact-link" target="_blank" rel="noopener" aria-label="Google Scholar"><svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-scholar"/></svg></a>
-                    <a href="https://orcid.org/0009-0007-3023-523X" class="contact-link" target="_blank" rel="noopener" aria-label="ORCID"><svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-orcid"/></svg></a>
-                </div>
-            </div>
-        </div>
-
-        <div class="content-wrapper">
-            <!-- Sidebar -->
-            <aside class="sidebar">
-                <div class="author-avatar">
-                    <picture>
-                        <source srcset="my_photo.webp" type="image/webp">
-                        <img src="my_photo.JPG" alt="Portrait of Artem Pankin" class="author-photo" fetchpriority="high" decoding="async" width="200" height="200">
-                    </picture>
-                </div>
-                <div class="author-info">
-                    <h2 class="author-name">Artem Pankin</h2>
-                    <div class="author-bio">MCRP Student at Rutgers</div>
-                    <nav class="author-links" aria-label="Contact links">
-                        <div class="email-row">
-                            <a href="#" class="contact-link js-email">
-                                <svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-envelope"/></svg> <span class="js-email-text">Email</span>
-                            </a>
-                            <button class="copy-email js-copy-email" type="button" aria-label="Copy email address" hidden>
-                                <svg class="icon icon-copy" aria-hidden="true" width="14" height="14" fill="currentColor"><use href="#i-copy"/></svg>
-                                <svg class="icon icon-check" aria-hidden="true" width="14" height="14" fill="currentColor"><use href="#i-check"/></svg>
-                                <span class="visually-hidden js-copy-status" aria-live="polite"></span>
-                            </button>
-                        </div>
-                        <a href="https://www.linkedin.com/in/artem-pankin/" class="contact-link" target="_blank" rel="noopener">
-                            <svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-linkedin"/></svg> <span>LinkedIn</span>
-                        </a>
-                        <a href="https://github.com/temapankin" class="contact-link" target="_blank" rel="noopener">
-                            <svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-github"/></svg> <span>GitHub</span>
-                        </a>
-                        <a href="CV.pdf" class="contact-link" target="_blank" rel="noopener">
-                            <svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-file"/></svg> <span>CV</span>
-                        </a>
-                        <a href="https://scholar.google.com/citations?user=94QKvJwAAAAJ&amp;hl=en" class="contact-link" target="_blank" rel="noopener">
-                            <svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-scholar"/></svg> <span>Google Scholar</span>
-                        </a>
-                        <a href="https://orcid.org/0009-0007-3023-523X" class="contact-link" target="_blank" rel="noopener">
-                            <svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-orcid"/></svg> <span>ORCID</span>
-                        </a>
-                    </nav>
-                </div>
-            </aside>
+		<div class="content-wrapper">
+			<aside class="sidebar">
+				<picture>
+					<source srcset="my_photo.webp" type="image/webp">
+					<img src="my_photo.JPG" alt="Portrait of Artem Pankin" class="author-photo" fetchpriority="high" decoding="async" width="152" height="152">
+				</picture>
+				<div class="author-info">
+					<h2 class="author-name">Artem Pankin</h2>
+					<p class="author-bio">MCRP student, Rutgers University<br>Graduate Assistant, CUPR</p>
+				</div>
+				<nav class="author-links" aria-label="Contact links">
+					<div class="email-row">
+						<span class="contact-link js-email"><svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-envelope"/></svg> <span class="js-email-text">Email</span></span>
+						<button class="copy-email js-copy-email" type="button" aria-label="Copy email address" hidden>
+							<svg class="icon icon-copy" aria-hidden="true" width="14" height="14" fill="currentColor"><use href="#i-copy"/></svg>
+							<svg class="icon icon-check" aria-hidden="true" width="14" height="14" fill="currentColor"><use href="#i-check"/></svg>
+							<span class="visually-hidden js-copy-status" aria-live="polite"></span>
+						</button>
+					</div>
+					<a href="CV.pdf" class="contact-link" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-file"/></svg> <span>CV</span></a>
+					<a href="https://scholar.google.com/citations?user=94QKvJwAAAAJ&amp;hl=en" class="contact-link" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-scholar"/></svg> <span>Google Scholar</span></a>
+					<a href="https://orcid.org/0009-0007-3023-523X" class="contact-link" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-orcid"/></svg> <span>ORCID</span></a>
+					<a href="https://github.com/temapankin" class="contact-link" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-github"/></svg> <span>GitHub</span></a>
+					<a href="https://www.linkedin.com/in/artem-pankin/" class="contact-link" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" width="16" height="16" fill="currentColor"><use href="#i-linkedin"/></svg> <span>LinkedIn</span></a>
+				</nav>
+			</aside>
 
             <main class="main-content">
                 <div class="page__inner-wrap">
@@ -179,86 +143,79 @@
                         </p>
                         <p class="conference-banner__text conference-banner__text--small">
                             I would love to connect with people and talk about my paper or anything else. The best way to reach me during the conference is by email at
-                            <a href="#" class="js-email">email</a>
+                            <span class="js-email"><span class="js-email-text">email</span></span>
                             (or via <a href="https://www.linkedin.com/in/artem-pankin/" target="_blank" rel="noopener">LinkedIn</a>).
                         </p>
                     </section>
                     -->
 
-                    <section class="page content">
-                        <h2>Hello! My name is Artem (Artyóm) Pankin.</h2>
-                        <p>
-                            I am an urban researcher and a Master of City and Regional Planning student at
-                            <a class="highlight-link-rutgers" href="https://bloustein.rutgers.edu/" target="_blank" rel="noopener">Rutgers University's Bloustein School</a>,
-                            where I also serve as a Graduate Assistant and Board of Public Utilities Energy Fellow at the
-                            <a class="highlight-link-rutgers" href="https://cupr.rutgers.edu/" target="_blank" rel="noopener">Center for Urban Policy Research (CUPR)</a>.
-                            I hold a B.A. in Urban Studies and a Certificate in Spatial Data Science from
-                            <a class="highlight-link-hunter" href="https://www.hunterurban.org/" target="_blank" rel="noopener">Hunter College</a> (2025).
-                        </p>
-                    </section>
+					<section class="page content">
+						<h2>Hello! My name is Artem (Artyóm) Pankin.</h2>
+						<p>
+							I am an urban researcher and a Master of City and Regional Planning student at
+							<a href="https://bloustein.rutgers.edu/" target="_blank" rel="noopener">Rutgers University's Bloustein School</a>,
+							where I also serve as a Graduate Assistant and Board of Public Utilities Energy Fellow at the
+							<a href="https://cupr.rutgers.edu/" target="_blank" rel="noopener">Center for Urban Policy Research (CUPR)</a>.
+							I hold a B.A. in Urban Studies and a Certificate in Spatial Data Science from
+							<a href="https://www.hunterurban.org/" target="_blank" rel="noopener">Hunter College</a> (2025).
+						</p>
+					</section>
 
-                    <section class="page content">
-                        <h3>Research</h3>
-                        <p>
-                            I am a mixed-methods researcher who works at the intersection of cities, technology, and environment.
-                            I am particularly interested in the following areas:
-                        </p>
-                        <ol>
-                            <li>Climate urbanism and climate change, urban heat, energy and green buildings</li>
-                            <li>Urban data science, GIS and machine learning (ML) applications to urban environment</li>
-                            <li>Urban technologies and infrastructures</li>
-                            <li>
-                                Science and Technology Studies
-                                (<a href="https://en.wikipedia.org/wiki/Science_and_technology_studies" target="_blank" rel="noopener">STS</a>),
-                                Critical Data Studies, Actor-Network Theory, Urban Political Economy, More-than-human turn
-                            </li>
-                        </ol>
-                        <p>
-                            For the past two years, I have worked at the CUNY Research Foundation developing the
-                            <a class="highlight-link-heat" href="https://urbanheat.nyc/" target="_blank" rel="noopener">Urban Heat Portal</a>,
-                            which provides planners, advocates, and communities with access to urban heat data in the New York City Metropolitan Area.
-                            There, I was primarily responsible for urban heat science and machine learning models for urban heat forecasting.
-                        </p>
-                        <p>
-                            Recently, I have been working on projects related to green (or climate) technologies.
-                            I am trying to understand how these technologies drive urban growth and how they function within the contradictory logics of economic growth and environmental protection.
-                            The result of this project is a senior thesis titled
-                            <em>"Climate Ambition Meets Urban Aspiration: Green Tech and Urban Growth in New York City,"</em>
-                            which I completed through the <a href="https://hunter.cuny.edu/mellon/mphsj/" target="_blank" rel="noopener"> Mellon Public Humanities and Social Justice Scholars Program </a> under the supervision of
-                            <a href="https://www.hunterurban.org/faculty/lily-baum-pollans" target="_blank" rel="noopener">Dr. Lily Baum Pollans</a>.
-                            I am currently working on a publication based on the thesis.
-                        </p>
-                    </section>
+					<section class="page content">
+						<h3>Research</h3>
+						<p>I am a mixed-methods researcher working at the intersection of cities, technology and environment. My interests include:</p>
+						<ol>
+							<li>Climate urbanism and climate change, urban heat, energy and green buildings</li>
+							<li>Urban data science, GIS and machine learning applications to the urban environment</li>
+							<li>Urban technologies and infrastructures</li>
+							<li>Science and Technology Studies (<a href="https://en.wikipedia.org/wiki/Science_and_technology_studies" target="_blank" rel="noopener">STS</a>), Critical Data Studies, Actor-Network Theory, Urban Political Economy, more-than-human turn</li>
+						</ol>
+						<p>
+							For two years I worked at the CUNY Research Foundation developing the
+							<a href="https://urbanheat.nyc/" target="_blank" rel="noopener">Urban Heat Portal</a>, which gives planners, advocates and communities
+							access to urban heat data for the New York City metropolitan area. I was primarily responsible for urban heat science
+							and machine learning models for urban heat forecasting.
+						</p>
+						<p>
+							My current work asks how green (climate) technologies drive urban growth and how they operate within
+							the contradictory logics of economic growth and environmental protection. It began as a senior thesis,
+							<em>"Climate Ambition Meets Urban Aspiration: Green Tech and Urban Growth in New York City,"</em> completed through the
+							<a href="https://hunter.cuny.edu/mellon/mphsj/" target="_blank" rel="noopener">Mellon Public Humanities and Social Justice Scholars Program</a>
+							under the supervision of <a href="https://www.hunterurban.org/faculty/lily-baum-pollans" target="_blank" rel="noopener">Dr. Lily Baum Pollans</a>,
+							and I am now developing it into a publication.
+						</p>
+					</section>
 
-                    <section class="page content" id="publications">
-                        <h3>Publications</h3>
-                        <div class="pub-list">
-                            <div class="pub-item">
-                                <span class="pub-year">2026</span>
-                                <span>
-                                    <strong>Pankin, A.</strong>
-                                    <a href="https://www.routledge.com/The-Routledge-Handbook-of-the-History-of-Moscow/Ward/p/book/9781032690810" target="_blank" rel="noopener">"Applying the Concentric Model: The Urbanization of Moscow during the 19th and 20th Centuries."</a>
-                                    In <em>The Routledge Handbook of the History of Moscow</em>, edited by Christopher J. Ward. Routledge, Taylor &amp; Francis Group.
-                                </span>
-                            </div>
-                            <div class="pub-item">
-                                <span class="pub-year">2024</span>
-                                <span>
-                                    Orrego, S. and <strong>Pankin, A.</strong>
-                                    <a href="https://osf.io/y762a/files/d7jc5" target="_blank" rel="noopener">"Rats as urban infrastructures: A tale from two cities."</a>
-                                    <em>Tarde</em> 4 (Mar–Apr). DOI: 10.17605/OSF.IO/Y762A
-                                </span>
-                            </div>
-                            <div class="pub-item">
-                                <span class="pub-year">2022</span>
-                                <span>
-                                    <strong>Pankin, A.</strong>
-                                    <a href="https://hunterurbanreview.commons.gc.cuny.edu/pandemic-shifts-the-social-construction-of-smart-city-program-in-moscow/" target="_blank" rel="noopener">"Pandemic shifts: Social construction of Moscow smart city program."</a>
-                                    <em>Hunter Urban Review</em>, Fall.
-                                </span>
-                            </div>
-                        </div>
-                    </section>
+					<section class="page content" id="publications">
+						<h3>Selected publications</h3>
+						<div class="pub-list">
+							<div class="pub-item">
+								<span class="pub-year">2026</span>
+								<span>
+									<strong>Pankin, A.</strong>
+									<a href="https://www.routledge.com/The-Routledge-Handbook-of-the-History-of-Moscow/Ward/p/book/9781032690810" target="_blank" rel="noopener">"Applying the Concentric Model: The Urbanization of Moscow during the 19th and 20th Centuries."</a>
+									In <em>The Routledge Handbook of the History of Moscow</em>, edited by Christopher J. Ward. Routledge.
+								</span>
+							</div>
+							<div class="pub-item">
+								<span class="pub-year">2024</span>
+								<span>
+									Orrego, S. and <strong>Pankin, A.</strong>
+									<a href="https://osf.io/y762a/files/d7jc5" target="_blank" rel="noopener">"Rats as urban infrastructures: A tale from two cities."</a>
+									<em>Tarde</em> 4 (Mar–Apr). <span class="pub-venue">doi:10.17605/OSF.IO/Y762A</span>
+								</span>
+							</div>
+							<div class="pub-item">
+								<span class="pub-year">2022</span>
+								<span>
+									<strong>Pankin, A.</strong>
+									<a href="https://hunterurbanreview.commons.gc.cuny.edu/pandemic-shifts-the-social-construction-of-smart-city-program-in-moscow/" target="_blank" rel="noopener">"Pandemic shifts: Social construction of Moscow smart city program."</a>
+									<em>Hunter Urban Review</em>, Fall.
+								</span>
+							</div>
+						</div>
+						<a class="more-link" href="publications.html">All publications and work in progress →</a>
+					</section>
                 </div>
             </main>
         </div>

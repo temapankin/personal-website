@@ -3,21 +3,18 @@
   --global-bg-color: #FCFCFA;
   --global-dark-border-color: #dadada;
   --global-text-color: #21242A;
-  --global-text-color-light: #8e959f;
-  --global-link-underline: #C9C6BF;
+  --global-text-color-light: #646a73;
+  --global-link-underline: #928e87;
   --global-hover-bg: #f2f3f3;
   --global-hover-text: #222;
-  --back-to-top-text: #fff;
-  --back-to-top-hover-bg: #8e959f;
   /* Theme-aware values; the active side follows color-scheme on <html> */
   --global-bg-color: light-dark(#FCFCFA, #1a1a1a);
   --global-dark-border-color: light-dark(#dadada, #3a3a3a);
   --global-text-color: light-dark(#21242A, #d4d4d4);
-  --global-link-underline: light-dark(#C9C6BF, #4A4E55);
+  --global-text-color-light: light-dark(#646a73, #a0a6ae); /* 5.3:1 / 7.1:1 on bg, passes WCAG AA */
+  --global-link-underline: light-dark(#928e87, #6e737b); /* 3.2:1 / 3.7:1, visible as a link cue */
   --global-hover-bg: light-dark(#f2f3f3, #2a2a2a);
   --global-hover-text: light-dark(#222, #eee);
-  --back-to-top-text: light-dark(#fff, #1a1a1a);
-  --back-to-top-hover-bg: light-dark(#8e959f, #b0b0b0);
 }
 
 /* Manual theme override via the toggle; OS preference applies when no theme is stored */
@@ -56,7 +53,15 @@ html[data-theme="dark"] {
     text-decoration: none;
     padding: 0.25em 0.6em;
     border-radius: 4px;
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: color 150ms ease, background-color 150ms ease;
+}
+
+/* Underline, not bold: bold changes the link width and would shift the header between pages */
+.head-link[aria-current="page"] {
+	text-decoration: underline;
+	text-decoration-color: var(--global-text-color);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 6px;
 }
 
 .head-link:hover,
@@ -73,7 +78,7 @@ html[data-theme="dark"] {
     cursor: pointer;
     padding: 0.25em 0.6em;
     border-radius: 4px;
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: color 150ms ease, background-color 150ms ease;
 }
 
 .theme-toggle:hover,
@@ -83,12 +88,11 @@ html[data-theme="dark"] {
 }
 
 ::selection {
-  background: black;
-  color: white;
+	background: var(--global-text-color);
+	color: var(--global-bg-color);
 }
 
 html {
-    scroll-behavior: smooth;
     box-sizing: border-box;
     background-color: var(--global-bg-color);
     font-size: 17px;
@@ -143,125 +147,107 @@ body {
 
 /* Content wrapper for sidebar + main layout */
 .content-wrapper {
-    display: flex;
-    gap: 1.5em;
-    align-items: flex-start;
+	display: grid;
+	grid-template-columns: 240px 1fr;
+	gap: 3.5em;
+	align-items: start;
+}
+
+.content-wrapper .main-content {
+	max-width: 680px;
 }
 
 /* Sidebar styling */
 .sidebar {
-    flex: 0 0 280px; /* Fixed width sidebar */
-    position: sticky;
-    top: 2em;
-}
-
-.author-avatar {
-    margin-bottom: 1.5em;
+	position: sticky;
+	top: 2em;
 }
 
 .author-photo {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    display: block;
-    margin-left: 0;
-    margin-right: 0;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.author-photo:hover {
-    transform: scale(1.05);
-    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-}
-
-.author-info {
-    text-align: left;
+	width: 152px;
+	height: 152px;
+	border-radius: 50%;
+	object-fit: cover;
+	margin-bottom: 1.2em;
 }
 
 .author-name {
-    margin: 0 0 0.5em 0;
-    font-size: 1.3em;
-    font-weight: 600;
-    color: var(--global-text-color);
-    text-align: left;
+	margin: 0 0 0.25em 0;
+	font-size: 1.2em;
+	font-weight: 600;
 }
 
 .author-bio {
-    margin: 0 0 0.2em 0;
-    color: var(--global-text-color-light);
-    font-size: 0.95em;
-    line-height: 1.4;
+	margin: 0 0 1.2em 0;
+	color: var(--global-text-color-light);
+	font-size: 0.9em;
+	line-height: 1.45;
 }
 
 .author-links {
-    display:  flex;
-    flex-direction: column;
-    gap: 0.01em;
-    align-items: flex-start;
+	display: flex;
+	flex-direction: column;
+	gap: 0.15em;
+	align-items: flex-start;
 }
 
 /* Email row: mailto link + copy button side by side */
 .email-row {
-    display: flex;
-    align-items: center;
-    gap: 0.2em;
-    max-width: 100%;
+	display: flex;
+	align-items: center;
+	gap: 0.3em;
+	max-width: 100%;
 }
 
 .email-row .contact-link {
-    font-size: 0.85em;
-    min-width: 0;
+	min-width: 0;
 }
 
 .email-row .contact-link span {
-    overflow-wrap: anywhere;
+	overflow-wrap: anywhere;
 }
 
 .copy-email {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.3em;
-    background: none;
-    border: none;
-    border-radius: 4px;
-    color: var(--global-text-color-light);
-    cursor: pointer;
-    margin-left: 0.45em;
-    /* Revealed only while the email row is hovered or focused */
-    opacity: 0;
-    transition: opacity 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.3em;
+	background: none;
+	border: none;
+	border-radius: 4px;
+	color: var(--global-text-color-light);
+	cursor: pointer;
+	transition: color 150ms ease-out, background-color 150ms ease-out;
 }
 
 .copy-email[hidden] {
-    display: none;
+	display: none;
 }
 
-.email-row:hover .copy-email,
-.email-row:focus-within .copy-email,
-.copy-email.copied {
-    opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+	.copy-email:hover {
+		color: var(--global-hover-text);
+		background-color: var(--global-hover-bg);
+	}
 }
 
-.copy-email:hover,
-.copy-email:focus {
-    color: var(--global-hover-text);
-    background-color: var(--global-hover-bg);
+.copy-email:active {
+	transform: scale(0.97);
 }
 
 .copy-email .icon-check {
-    display: none;
+	display: none;
 }
 
 .copy-email.copied .icon-copy {
-    display: none;
+	display: none;
 }
 
 .copy-email.copied .icon-check {
-    display: inline-block;
+	display: inline-block;
+	color: var(--global-text-color);
 }
+
 
 /* Main content area */
 .main-content {
@@ -317,122 +303,18 @@ li {
 }
 
 
-/* Links: subtle underline by default, accent color on hover */
+/* Links: monochrome. Grey underline at rest, full text colour on hover */
 .page a {
-  color: var(--global-text-color);
-  text-decoration: underline;
-  text-decoration-color: var(--global-link-underline);
-  text-underline-offset: 3px;
-  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+	color: var(--global-text-color);
+	text-decoration: underline;
+	text-decoration-color: var(--global-link-underline);
+	text-underline-offset: 3px;
+	transition: text-decoration-color 150ms ease;
 }
 
 .page a:hover,
 .page a:focus {
-  color: #CC0033;
-  text-decoration-color: #CC0033;
-}
-
-/* Highlight links: same hierarchy as normal links, brand color on hover */
-.highlight-link-rutgers,
-.highlight-link-heat,
-.highlight-link-hunter {
-  color: var(--global-text-color) !important;
-  text-decoration: underline;
-  text-decoration-color: var(--global-link-underline);
-  text-underline-offset: 3px;
-  background: none;
-  transition: color 0.2s ease, text-decoration-color 0.2s ease;
-}
-
-.highlight-link-rutgers:hover,
-.highlight-link-rutgers:focus {
-  color: #CC0033 !important; /* Rutgers red */
-  text-decoration-color: #CC0033 !important;
-}
-
-.highlight-link-heat:hover,
-.highlight-link-heat:focus {
-  color: #D76852 !important; /* Heat red/orange */
-  text-decoration-color: #D76852 !important;
-}
-
-.highlight-link-hunter:hover,
-.highlight-link-hunter:focus {
-  color: #5f259f !important;
-  text-decoration-color: #5f259f !important;
-}
-
-/* Mobile header hidden by default */
-.mobile-header {
-    display: none;
-    align-items: center;
-    gap: 0.7em;
-    padding: 1.2em 1.2em 0.7em 1.2em;
-    background: var(--global-bg-color);
-    position: relative;
-    border-bottom: none;
-}
-
-.mobile-photo {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-right: 0.7em;
-}
-
-.mobile-header-info {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    margin-right: 1em;
-}
-
-.mobile-name {
-    font-size: 1.08em;
-    font-weight: 600;
-    color: var(--global-text-color);
-    line-height: 1.1;
-    letter-spacing: 0.01em;
-    display: block;
-}
-
-.mobile-bio {
-    font-size: 0.97em;
-    color: var(--global-text-color-light);
-    line-height: 1.2;
-    margin-top: 0.15em;
-    display: block;
-}
-
-/* Compact mobile contact icons under name */
-.mobile-contact-icons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6em;
-    margin-top: 0.35em;
-}
-.mobile-contact-icons .contact-link {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    color: var(--global-text-color);
-    text-decoration: none;
-    transition: background 0.2s, color 0.2s, transform 0.2s;
-}
-.mobile-contact-icons .contact-link:hover,
-.mobile-contact-icons .contact-link:focus {
-    background: var(--global-hover-bg);
-    color: var(--global-hover-text);
-    transform: translateY(-1px);
-}
-.mobile-contact-icons .icon {
-    width: 18px;
-    height: 18px;
+	text-decoration-color: var(--global-text-color);
 }
 
 img {
@@ -451,44 +333,43 @@ img {
 }
 
 @media (max-width: 800px) {
-    .sidebar {
-        display: none;
-    }
-    .mobile-header {
-        display: flex;
-        align-items: center;
-        gap: 1em;
-        padding: 1.2em 1em 0.7em 1em;
-    }
-    .mobile-photo {
-        width: 80px;
-        height: 80px;
-        border-radius: 50%;
-        object-fit: cover;
-        margin-right: 0.7em;
-    }
-    .mobile-header-info {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        margin-right: 1em;
-    }
-    .mobile-name {
-        display: block;
-    }
-    .mobile-bio {
-        display: block;
-    }
-    .main-content {
-        padding: 0 0.7em;
-    }
-    .page__inner-wrap {
-        padding: 0;
-    }
-    h1 { font-size: 1.6em; }
-    h2 { font-size: 1.2em; }
-    h3 { font-size: 1.05em; }
+	.content-wrapper {
+		grid-template-columns: 1fr;
+		gap: 1.6em;
+	}
+	.sidebar {
+		position: static;
+		display: grid;
+		grid-template-columns: 76px 1fr;
+		gap: 0 1em;
+		align-items: center;
+	}
+	.author-photo {
+		width: 76px;
+		height: 76px;
+		margin: 0;
+	}
+	.author-links {
+		grid-column: 1 / -1;
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 0.2em 1.1em;
+		margin-top: 1em;
+	}
+	.head {
+		margin-bottom: 1.8em;
+	}
+	.main-content {
+		padding: 0 0.7em;
+	}
+	.page__inner-wrap {
+		padding: 0;
+	}
+	h1 { font-size: 1.6em; }
+	h2 { font-size: 1.2em; }
+	h3 { font-size: 1.05em; }
 }
+
 
 @media (max-width: 768px) {
     .layout {
@@ -497,24 +378,11 @@ img {
 }
 
 @media (max-width: 480px) {
-    .layout {
-        padding: 1em 0.8em;
-    }
-
-    .author-photo {
-        width: 120px;
-        height: 120px;
-    }
-
-    .author-links {
-        gap: 0.7em;
-    }
-
-    .contact-link {
-        width: 35px;
-        height: 35px;
-    }
+	.layout {
+		padding: 1em 0.8em;
+	}
 }
+
 
 /* Make lists and paragraphs readable on mobile */
 .page.content {
@@ -524,230 +392,129 @@ img {
     margin-bottom: 2em;
 }
 
-/* ===== CONTACT LINK ANIMATIONS ===== */
-
-/* Desktop sidebar contact links */
+/* Sidebar contact links: plain list, colour change only */
 .contact-link {
-    display: flex;
-    align-items: center;
-    gap: 0.8em;
-    padding: 0.4em 0;
-    color: var(--global-text-color);
-    text-decoration: none;
-    transition: all 0.3s ease;
-    font-size: 0.9em;
-    justify-self: flex-start;
-    position: relative;
-}
-
-.contact-link:hover {
-    color: var(--global-text-color-light);
-    transform: translateX(5px);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.7em;
+	padding: 0.3em 0;
+	color: var(--global-text-color);
+	text-decoration: none;
+	font-size: 0.9em;
 }
 
 .contact-link .icon {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-    transition: transform 0.3s ease;
+	width: 16px;
+	height: 16px;
+	color: var(--global-text-color-light);
 }
 
-.contact-link:hover .icon {
-    transform: scale(1.15) rotate(5deg);
+@media (hover: hover) and (pointer: fine) {
+	a.contact-link:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
 }
 
-.contact-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--global-text-color-light);
-    transition: width 0.3s ease;
-}
-
-.contact-link:hover::after {
-    width: 100%;
-}
-
-/* ===== BUTTON ANIMATIONS ===== */
-/* ===== LINK HOVER ANIMATIONS (Enhanced) ===== */
-.highlight-link-hunter,
-.highlight-link-rutgers,
-.highlight-link-heat {
-    transition: all 0.3s ease;
-}
-
-/* Add subtle pulse effect when hovering */
-@keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.02); }
-}
-
-.highlight-link-hunter:hover,
-.highlight-link-rutgers:hover,
-.highlight-link-heat:hover {
-    animation: pulse 0.5s ease;
+.more-link {
+	display: inline-block;
+	margin-top: 1.1em;
+	font-size: 0.92em;
 }
 
 
-/* ===== BACK TO TOP BUTTON ===== */
-.back-to-top {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    width: 45px;
-    height: 45px;
-    background: var(--global-text-color);
-    color: var(--back-to-top-text);
-    border: none;
-    border-radius: 50%;
-    font-size: 1.5em;
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(20px);
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+/* ===== PROJECTS GALLERY ===== */
+.projects-intro {
+	color: var(--global-text-color-light);
+	font-size: 0.95em;
+	margin: -0.5em 0 1.8em;
 }
 
-.back-to-top.visible {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-.back-to-top:hover {
-    background: var(--back-to-top-hover-bg);
-    transform: translateY(-5px);
-    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
-}
-
-.back-to-top:active {
-    transform: translateY(-2px);
-}
-
-/* Mobile adjustments */
-@media (max-width: 800px) {
-    .back-to-top {
-        width: 40px;
-        height: 40px;
-        bottom: 20px;
-        right: 20px;
-        font-size: 1.3em;
-    }
-}
-
-/* ===== PROJECT CARDS ===== */
 .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1.2em;
-    margin-top: 1em;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2.4em 1.8em;
 }
 
-.project-card {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--global-dark-border-color);
-    border-radius: 10px;
-    overflow: hidden;
-    background: var(--global-bg-color);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+.project-media {
+	display: block;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	background: #fff; /* figures have white backgrounds; keeps them framed in dark mode */
+	border: 1px solid var(--global-dark-border-color);
+	border-radius: 6px;
+	transition: border-color 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.project-card:hover,
-.project-card:focus-within {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+.project-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top;
 }
 
-.project-thumb {
-    display: block;
-    height: 170px;
-    text-decoration: none;
+@media (hover: hover) and (pointer: fine) {
+	.project:hover .project-media {
+		border-color: var(--global-text-color-light);
+	}
 }
 
-.project-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.project-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55em;
-    padding: 0.95em 1.05em 1.05em;
-    flex: 1;
+/* First project: image and text side by side across the full width */
+.project--featured {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+	gap: 1.8em;
+	align-items: center;
 }
 
 .project-title {
-    margin: 0;
-    font-size: 1em;
-    line-height: 1.35;
+	margin: 0.8em 0 0.2em;
+	font-size: 1.05em;
+	line-height: 1.35;
 }
 
-.project-title a {
-    color: var(--global-text-color);
-    text-decoration: none;
+.project--featured .project-title {
+	margin-top: 0;
+	font-size: 1.3em;
 }
 
-.project-title a:hover,
-.project-title a:focus {
-    color: var(--global-text-color);
-    text-decoration: underline;
+.page .project-title a {
+	text-decoration: none;
 }
 
 .project-desc {
-    margin: 0;
-    font-size: 0.86em;
-    line-height: 1.55;
-    color: var(--global-text-color-light);
-    flex: 1;
+	margin: 0 0 0.35em;
+	font-size: 0.95em;
+	line-height: 1.5;
 }
 
-.project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35em;
-}
-
-.project-tags span {
-    font-size: 0.72em;
-    padding: 0.18em 0.65em;
-    border: 1px solid var(--global-dark-border-color);
-    border-radius: 999px;
-    color: var(--global-text-color-light);
-    white-space: nowrap;
+.project-meta {
+	display: block;
+	color: var(--global-text-color-light);
+	font-size: 0.82em;
+	margin-bottom: 0.3em;
 }
 
 .project-links {
-    display: flex;
-    gap: 1em;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.2em 1em;
+	font-size: 0.88em;
 }
 
-.project-links a {
-    font-size: 0.82em;
-    color: var(--global-text-color);
-    text-decoration: none;
-}
-
-.project-links a:hover,
-.project-links a:focus {
-    color: var(--global-text-color);
-    text-decoration: underline;
-}
-
-.project-links .icon {
-    width: 13px;
-    height: 13px;
-    margin-right: 0.3em;
+@media (max-width: 700px) {
+	.projects-grid,
+	.project--featured {
+		grid-template-columns: 1fr;
+	}
+	.project--featured {
+		gap: 0;
+	}
+	.project--featured .project-title {
+		margin-top: 0.8em;
+		font-size: 1.05em;
+	}
 }
 
 .pub-list {
@@ -773,20 +540,14 @@ img {
 
 .pub-item strong { font-weight: 600; }
 
-.pub-intro {
-  color: var(--global-text-color-light);
-  font-size: 0.94em;
-  margin-top: -0.5em;
-}
+.pub-venue { color: var(--global-text-color-light); }
 
-@media (max-width: 480px) {
-  .pub-item { grid-template-columns: 52px 1fr; gap: 0.8em; }
+.pub-subhead {
+	margin: 2.4em 0 1em;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
   }
 }
